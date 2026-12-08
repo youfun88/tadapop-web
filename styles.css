@@ -1839,19 +1839,6 @@ a.store-badge:hover { border-color: var(--amber); }
 .shots.shots-4 .shot .device { width: min(240px, 100%); }
 @media (max-width: 560px) { .shots.shots-4 { gap: 14px; } .shots.shots-4 .shot-cap { font-size: 13px; } }
 
-/* Taipei Marathon countdown banner (homepage only). Hidden by script after race day. */
-.racebar { background: linear-gradient(90deg, #FFF1DE, #FDE7C8); border-bottom: 1px solid #F1D3A6; }
-.racebar[hidden] { display: none; }
-.racebar-in { max-width: 1080px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; text-align: center; }
-.racebar-txt { color: var(--ink); font-size: 15px; line-height: 1.4; }
-.racebar-txt b { color: var(--amber-ink); }
-.racebar-days { font-family: var(--display); font-weight: 900; font-size: 22px; color: var(--amber-deep); margin: 0 2px; }
-.racebar-sub { color: var(--dim); }
-.racebar-btn { display: inline-block; padding: 7px 16px; border-radius: 999px; background: var(--amber); color: #1a1205; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
-.racebar-btn:hover { background: var(--amber-deep); }
-.racebar-btn.is-soon { background: #fff; color: var(--dim); border: 1px solid var(--line-lit); pointer-events: none; }
-@media (max-width: 560px) { .racebar-in { gap: 8px; padding: 9px 16px; } .racebar-txt { font-size: 14px; } .racebar-sub { display: block; } }
-@media (max-width: 560px) { .racebar-dot { display: none; } }
 
 /* No lonely last item: centre a single leftover card, and give the four app shots a 4-up row. */
 @media (min-width: 1000px) {
