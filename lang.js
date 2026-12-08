@@ -100,9 +100,14 @@
   // Rendered from JS so the markup lives in one place rather than in nine
   // copies that can drift. It is a real link, so it still works if the script
   // is blocked and is crawlable as an alternate.
+  // Every host gets one: the header's and the footer's. The footer copy is
+  // the one a reader finds after scrolling, when the header menu is shut.
   function mount() {
-    var host = document.querySelector('[data-lang-switch]');
-    if (!host) return;
+    var hosts = document.querySelectorAll('[data-lang-switch]');
+    for (var i = 0; i < hosts.length; i++) mountOne(hosts[i]);
+  }
+  function mountOne(host) {
+    if (host.firstChild) return;
     var a = document.createElement('a');
     a.className = 'lang-switch';
     a.href = otherHref(path, !here);
