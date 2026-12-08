@@ -75,7 +75,7 @@
         "@id": "https://www.tadapop.app#website"
       },
       "about": {
-        "@id": "https://www.tadapop.app#app"
+        "@id": "https://www.tadapop.app/#app"
       },
       "publisher": {
         "@id": "https://www.tadapop.app/#organization"
@@ -111,7 +111,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://www.tadapop.app/workout-challenge#faq",
-  "isPartOf": { "@id": "https://www.tadapop.app/workout-challenge#webpage" },
+  "isPartOf": {
+    "@id": "https://www.tadapop.app/workout-challenge#webpage"
+  },
   "mainEntity": [
     {
       "@type": "Question",
@@ -160,7 +162,57 @@
         "@type": "Answer",
         "text": "Hosting one challenge at a time is free, and joining someone’s challenge is never limited on any plan. Each person needs an account."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that takes your money if you skip a workout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commitment-contract apps such as stickK let you put money at stake that goes to a recipient you chose if you miss. Tadapop does not: nothing is staked in the app, and the dinner deal stays between friends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we plan the dinner in the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When the challenge ends, the host can press Plan a celebration to post the time and place in the challenge chat. Each player is asked if they are going. Paying for it happens outside the app."
+      }
     }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.tadapop.app/#app",
+  "name": "Tadapop",
+  "url": "https://www.tadapop.app/",
+  "inLanguage": "en",
+  "applicationCategory": "LifestyleApplication",
+  "applicationSubCategory": "Habit Tracker",
+  "operatingSystem": "iOS, Android",
+  "softwareVersion": "1.4.14",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "sameAs": [
+    "https://apps.apple.com/app/id6782101150",
+    "https://play.google.com/store/apps/details?id=com.qyllc.tadapop"
+  ],
+  "publisher": {
+    "@id": "https://www.tadapop.app/#organization"
+  },
+  "featureList": [
+    "Private workout challenges with friends, up to 40 players",
+    "Check-ins on the days you choose, such as 4 days a week",
+    "Optional photo or video proof with each check-in",
+    "A leaderboard that counts the days each person hit the target",
+    "Plan the celebration dinner in the challenge chat"
   ]
 }
   </script>
@@ -218,7 +270,7 @@
 
   <main class="doc" id="main" tabindex="-1">
     <h1>Whoever skips the workout buys dinner</h1>
-    <p class="about-lead">Tadapop keeps the score and leaves the dinner to you. Your group agrees the deal, runs it as a private challenge, and the leaderboard shows who turned up.</p>
+    <p class="about-lead">Yes. In Tadapop, friends set up “whoever skips the workout buys dinner” as a private challenge. Everyone checks in on workout days, with a photo or video if the host asks for proof, and the leaderboard shows who skipped. Tadapop keeps the score; the dinner stays between you.</p>
     <p>The dinner is just a friendly deal between you. The app only keeps the score: nothing is staked in it, and losing costs nothing there.</p>
 
     <section class="about-part" aria-labelledby="wc-how">
@@ -231,7 +283,7 @@
         <li>Set the length to 30 days and the check-ins to 4 days a week. Weeks run from the start date, not from Monday, and rest days in that plan are not misses.</li>
         <li>Turn on proof if you want it: a photo, a video or both, seen by all players or only the host. Clips must be under 2 minutes.</li>
         <li>Share the invite link or code. Once enough people have joined, the host starts the challenge, and the roster closes.</li>
-        <li>On each workout day, everyone checks in. When the challenge ends, read the board and book the table.</li>
+        <li>On each workout day, everyone checks in. When the challenge ends, read the board. The host can press Plan a celebration to post the dinner’s time and place in the challenge chat, and each player is asked if they are going.</li>
       </ol>
       <p><a href="/film-club">Watch the Club film →</a> · <a href="/rules">Club Rules →</a></p>
     </section>
@@ -249,6 +301,18 @@
       <p>The dinner is optional. The leaderboard works the same without it. <a href="/group-challenges">More on group challenges →</a></p>
     </section>
 
+    <section class="about-part" aria-labelledby="wc-compare">
+      <p class="tag">03 · OTHER APPS</p>
+      <h2 id="wc-compare">How is this different from apps where you put money on it?</h2>
+      <p>Some apps make the loss real. Others just keep two people honest. Notes below are from each app’s own site or store listing in December 2026.</p>
+      <ul>
+        <li><strong>stickK</strong>: commitment contracts. You can put money at stake, and if you miss your goal it goes to a recipient you chose, such as a charity or a friend. A referee can confirm how you did.</li>
+        <li><strong>Sweatmates</strong>: a workout accountability app for couples, built around showing up together.</li>
+        <li><strong>Tadapop</strong>: a group of up to 40 friends, a board that counts workout days, optional photo or video proof, and a chat. Nothing is staked in the app. The dinner is a promise you keep to each other.</li>
+      </ul>
+      <p>If you want the app to take real money when someone skips, a commitment-contract app like stickK fits better. If you want a group, a scoreboard and a dinner you settle yourselves, Tadapop fits.</p>
+    </section>
+
     <section class="about-faq" aria-labelledby="wc-faq">
       <h2 id="wc-faq">What do people ask about the dinner deal?</h2>
       <h3>Is there an app where whoever skips their workout buys dinner?</h3>
@@ -263,6 +327,10 @@
       <p>No. You write the goal in your own words: 40 minutes of movement a day, a daily step count, a chapter of the Bible, a vegetable with every dinner, or lights out by 11 pm.</p>
       <h3>What does it cost to run one?</h3>
       <p>Hosting one challenge at a time is free, and joining someone’s challenge is never limited on any plan. Each person needs an account.</p>
+      <h3>Is there an app that takes your money if you skip a workout?</h3>
+      <p>Commitment-contract apps such as stickK let you put money at stake that goes to a recipient you chose if you miss. Tadapop does not: nothing is staked in the app, and the dinner deal stays between friends.</p>
+      <h3>Can we plan the dinner in the app?</h3>
+      <p>Yes. When the challenge ends, the host can press Plan a celebration to post the time and place in the challenge chat. Each player is asked if they are going. Paying for it happens outside the app.</p>
     </section>
     <p class="about-lead"><strong>Pick a workout goal and invite a friend.</strong></p>
 

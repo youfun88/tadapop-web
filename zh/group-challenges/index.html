@@ -119,7 +119,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://www.tadapop.app/zh/group-challenges#faq",
-  "isPartOf": { "@id": "https://www.tadapop.app/zh/group-challenges#webpage" },
+  "isPartOf": {
+    "@id": "https://www.tadapop.app/zh/group-challenges#webpage"
+  },
   "mainEntity": [
     {
       "@type": "Question",
@@ -168,7 +170,57 @@
         "@type": "Answer",
         "text": "不用。不管哪種方案，參加別人的挑戰都不受限制。不過每個人都需要帳號。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "主辦人可以決定排行榜顯示什麼嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。主辦人可以選數字欄顯示沒做到的天數，或已打卡的次數，挑戰進行中也能隨時切換。排名一律看達標天數。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "還有哪些 App 可以跟朋友一起打卡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Habitica、HabitShare、Forest 和 Daily Pact 都有跟朋友一起用的功能。Habitica 是角色扮演遊戲，HabitShare 是互相分享進度，Forest 是一起專注，Daily Pact 依最長連續天數排名。Tadapop 則是一場私人挑戰，排行榜算每個人達標了幾天。"
+      }
     }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.tadapop.app/#app",
+  "name": "Tadapop",
+  "url": "https://www.tadapop.app/zh",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "LifestyleApplication",
+  "applicationSubCategory": "Habit Tracker",
+  "operatingSystem": "iOS, Android",
+  "softwareVersion": "1.4.14",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "sameAs": [
+    "https://apps.apple.com/app/id6782101150",
+    "https://play.google.com/store/apps/details?id=com.qyllc.tadapop"
+  ],
+  "publisher": {
+    "@id": "https://www.tadapop.app/#organization"
+  },
+  "featureList": [
+    "跟朋友一起打卡的私人邀請制團體挑戰",
+    "即時排行榜，依每個人達標的天數排名",
+    "打卡可要求附照片或影片證明",
+    "每場挑戰都有聊天室",
+    "個人習慣追蹤不需要帳號"
   ]
 }
   </script>
@@ -273,6 +325,35 @@
       <p>同一場挑戰裡，Pro 玩家不會比免費玩家佔到任何便宜。等級、徽章和俱樂部積分都不能買。<a href="/zh#pricing">免費與 Pro →</a></p>
     </section>
 
+    <section class="about-part" aria-labelledby="gc-board">
+      <p class="tag">04 · 排行榜</p>
+      <h2 id="gc-board">排行榜怎麼算？</h2>
+      <ul>
+        <li>名次看你達標了幾天，每天最多算一次。</li>
+        <li>某一天超過目標也不會累積，所以一天做很多，補不回沒做的那一天。</li>
+        <li>如果挑戰是一週做幾天，只算每週該做的次數。計畫裡的休息日不算沒做到。</li>
+        <li>主辦人可以選排行榜的數字欄顯示什麼：「未達成」的天數（紅色），或「已完成」的次數（綠色）。挑戰進行中也可以隨時切換。</li>
+        <li>打開證明的話，每次打卡都要附照片或影片，可以設定所有人都看得到，或只有主辦人看得到。</li>
+        <li>每場挑戰都有自己的聊天室，就在排行榜旁邊，也可以私訊單一成員。</li>
+        <li>挑戰結束時，App 會公布贏家；平手就列出每一位贏家。按「再戰一場」可以邀同一批人進下一輪。</li>
+      </ul>
+      <p><a href="/zh/rules">俱樂部積分怎麼發 →</a></p>
+    </section>
+
+    <section class="about-part" aria-labelledby="gc-compare">
+      <p class="tag">05 · 其他 APP</p>
+      <h2 id="gc-compare">Tadapop 跟其他可以和朋友一起用的習慣 App 有什麼不同？</h2>
+      <p>可以跟朋友一起養成習慣的 App 不只一款，差別在怎麼排名、分享多少。以下資料來自各 App 的官網或商店頁面（2026 年 12 月），選之前請再確認一次。</p>
+      <ul>
+        <li><strong>Habitica</strong>：把習慣和待辦事項變成角色扮演遊戲，可以跟朋友組隊一起玩。</li>
+        <li><strong>HabitShare</strong>：免費的習慣追蹤 App，你決定每個習慣要給哪些朋友看。重點是互相看到進度，不是比賽。</li>
+        <li><strong>Forest</strong>：專注計時 App，放下手機時樹會長大。「一起種樹」可以跟朋友開同一場專注。它是專注工具，不是每日打卡清單。</li>
+        <li><strong>Daily Pact</strong>：跟朋友約好、每天打卡、互相提醒。排行榜依最長連續天數排名。</li>
+        <li><strong>Tadapop</strong>：私人、邀請制的挑戰，排行榜算達標天數，可以要求照片或影片證明，每場挑戰都有聊天室，不牽涉金錢。同時開一場挑戰免費，參加不限場次。</li>
+      </ul>
+      <p>想要遊戲感，可以看 Habitica；只想互相看到進度，HabitShare 比較單純；想一起少滑手機，Forest 比較合適。想跟朋友約好一個目標、定好天數、用排行榜算天數，就適合 Tadapop。<a href="/zh/habit-tracker-with-friends">完整比較 →</a></p>
+    </section>
+
     <section class="about-faq" aria-labelledby="gc-faq">
       <h2 id="gc-faq">團體挑戰，大家最常問什麼？</h2>
       <h3>有推薦可以跟朋友一起打卡、養成習慣的 App 嗎？</h3>
@@ -287,6 +368,10 @@
       <p>不行。只有拿到邀請連結或邀請碼的人才能加入，主辦人也可以設定每個人都要先經過同意。沒有公開搜尋，也沒有自動配對。</p>
       <h3>朋友加入要付費嗎？</h3>
       <p>不用。不管哪種方案，參加別人的挑戰都不受限制。不過每個人都需要帳號。</p>
+      <h3>主辦人可以決定排行榜顯示什麼嗎？</h3>
+      <p>可以。主辦人可以選數字欄顯示沒做到的天數，或已打卡的次數，挑戰進行中也能隨時切換。排名一律看達標天數。</p>
+      <h3>還有哪些 App 可以跟朋友一起打卡？</h3>
+      <p>Habitica、HabitShare、Forest 和 Daily Pact 都有跟朋友一起用的功能。Habitica 是角色扮演遊戲，HabitShare 是互相分享進度，Forest 是一起專注，Daily Pact 依最長連續天數排名。Tadapop 則是一場私人挑戰，排行榜算每個人達標了幾天。</p>
     </section>
     <p class="about-lead"><strong>選一個目標，邀一個朋友。</strong></p>
 
