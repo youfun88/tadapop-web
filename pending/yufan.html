@@ -99,7 +99,7 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </script>
 <h1>Developer review · SEO / AEO / GEO</h1>
 <p>Search and AI-visibility changes for Yufan to approve: titles, descriptions, schema, internal links, llms.txt, sitemap, keywords. Content changes go to the owner at <a href="/pending/">/pending</a>. Not linked from the site and not indexed. The GX10 job applies approved changes at its next run (every 8 hours).</p>
-<p class="updated">Updated 2026-12-06.</p>
+<p class="updated">Updated 2026-12-08.</p>
 
 <!-- review-ui (/pending/review-ui.js + .css, shared by /pending and /pending/yufan):
   - Language: an EN / 中文 switch shows one language. Write every explanation, note, label and question twice, each in
@@ -130,7 +130,17 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </div>
 -->
 <h2>Waiting for approval</h2>
-<p>Nothing yet.</p>
+<div class="item" data-item="[Yufan] Footer links to Habit apps with friends (EN + ZH)" data-type="setting" data-status="approved" data-approved="2026-12-08">
+<h3>[Yufan] Footer links to Habit apps with friends (EN + ZH)</h3>
+<p lang="zh-Hant">新頁面 /habit-tracker-with-friends 和 /zh/habit-tracker-with-friends（今天上線，回答 AI 檢查的問題「推薦可以跟朋友一起打卡、養成習慣的 App」）目前只有 /group-challenges 一個內部連結。12-08 的收錄檢查顯示 36 頁中 16 頁「已發現，尚未收錄」，其中多數是只靠少數連結的指南頁。這個項目把新頁面加進每頁頁尾的指南清單（英文 17 頁、中文 17 頁），讓 Google 更快找到它。共用頁尾是同一個範本，所以算一個項目。</p>
+<p lang="en">The new pages /habit-tracker-with-friends and /zh/habit-tracker-with-friends (live today, the answer page for the AI-check question 推薦可以跟朋友一起打卡、養成習慣的 App) have one internal link each, from /group-challenges. The 12-08 indexing check shows 16 of 36 pages "Discovered - currently not indexed", mostly guide pages with few links. This adds the new page to the guides list in the shared footer (17 EN pages, 17 ZH pages) so Google finds it sooner. The footer is one shared template, so this is one item.</p>
+<ul>
+<li><strong lang="zh-Hant">英文頁尾（例：首頁）：</strong><strong lang="en">English footer (e.g. home):</strong><span class="ba was"><b>Before</b>Kids' routine checklist · Chore chart app or checklist?</span><span class="ba now"><b>After</b>Kids' routine checklist · Chore chart app or checklist? · Habit apps with friends</span></li>
+</ul>
+<p lang="zh-Hant">中文頁尾同樣加上「跟朋友一起打卡的 App」。分支：seo/footer-habit-tracker-with-friends。</p>
+<p lang="en">The Chinese footer gets 跟朋友一起打卡的 App the same way. Branch: seo/footer-habit-tracker-with-friends.</p>
+<div class="links"><a href="/habit-tracker-with-friends" target="_blank" rel="noopener">Linked page (EN)</a><a href="/zh/habit-tracker-with-friends" target="_blank" rel="noopener">連到的頁面（中文）</a></div>
+</div>
 <script>
 (function(){
   var API='https://admin.shiptolive.com/api/contact';
