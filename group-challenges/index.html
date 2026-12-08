@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Habit challenges with friends and a leaderboard — Tadapop</title>
-  <meta name="description" content="Run a private group habit challenge with friends, gym buddies or a study group: daily check-ins, a live leaderboard, optional proof. Nothing is staked." />
+  <meta name="description" content="Tadapop lets friends run a private habit challenge together: everyone checks in daily and a live leaderboard counts the days each person hit the target." />
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Tadapop" />
   <meta property="og:title" content="Habit challenges with friends and a leaderboard — Tadapop" />
-  <meta property="og:description" content="Run a private group habit challenge with friends, gym buddies or a study group: daily check-ins, a live leaderboard, optional proof. Nothing is staked." />
+  <meta property="og:description" content="Tadapop lets friends run a private habit challenge together: everyone checks in daily and a live leaderboard counts the days each person hit the target." />
   <meta property="og:url" content="https://www.tadapop.app/group-challenges" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://www.tadapop.app/assets/og.png" />
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Habit challenges with friends and a leaderboard — Tadapop" />
-  <meta name="twitter:description" content="Run a private group habit challenge with friends, gym buddies or a study group: daily check-ins, a live leaderboard, optional proof. Nothing is staked." />
+  <meta name="twitter:description" content="Tadapop lets friends run a private habit challenge together: everyone checks in daily and a live leaderboard counts the days each person hit the target." />
   <meta name="twitter:image" content="https://www.tadapop.app/assets/og.png" />
 
   <link rel="canonical" href="https://www.tadapop.app/group-challenges" />
@@ -69,13 +69,13 @@
       "@id": "https://www.tadapop.app/group-challenges#webpage",
       "url": "https://www.tadapop.app/group-challenges",
       "name": "Habit challenges with friends and a leaderboard — Tadapop",
-      "description": "Run a private group habit challenge with friends, gym buddies or a study group: daily check-ins, a live leaderboard, optional proof. Nothing is staked.",
+      "description": "Tadapop lets friends run a private habit challenge together: everyone checks in daily and a live leaderboard counts the days each person hit the target.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.tadapop.app#website"
       },
       "about": {
-        "@id": "https://www.tadapop.app#app"
+        "@id": "https://www.tadapop.app/#app"
       },
       "publisher": {
         "@id": "https://www.tadapop.app/#organization"
@@ -111,7 +111,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://www.tadapop.app/group-challenges#faq",
-  "isPartOf": { "@id": "https://www.tadapop.app/group-challenges#webpage" },
+  "isPartOf": {
+    "@id": "https://www.tadapop.app/group-challenges#webpage"
+  },
   "mainEntity": [
     {
       "@type": "Question",
@@ -160,7 +162,57 @@
         "@type": "Answer",
         "text": "No. Joining someone’s challenge is never limited, on any plan. Each person does need an account."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the host choose what the leaderboard shows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The host picks whether the number column shows days missed or check-ins done, and can switch it at any time, even mid-challenge. The order is always by days on target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which other apps do habit challenges with friends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily Pact, Streako, HabitShare and Habitica all have a social side. Daily Pact ranks by longest streak, Streako has challenges with a live leaderboard, HabitShare shares progress without a contest, and Habitica turns it into a role-playing game. Tadapop ranks a private group by how many days each person hit the target."
+      }
     }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://www.tadapop.app/#app",
+  "name": "Tadapop",
+  "url": "https://www.tadapop.app/",
+  "inLanguage": "en",
+  "applicationCategory": "LifestyleApplication",
+  "applicationSubCategory": "Habit Tracker",
+  "operatingSystem": "iOS, Android",
+  "softwareVersion": "1.4.14",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "sameAs": [
+    "https://apps.apple.com/app/id6782101150",
+    "https://play.google.com/store/apps/details?id=com.qyllc.tadapop"
+  ],
+  "publisher": {
+    "@id": "https://www.tadapop.app/#organization"
+  },
+  "featureList": [
+    "Private, invite-only group habit challenges with friends",
+    "A live leaderboard ranked by how many days each person hit the daily target",
+    "Optional photo or video proof with each check-in",
+    "A chat for every challenge",
+    "Solo habit tracking with no account"
   ]
 }
   </script>
@@ -218,7 +270,7 @@
 
   <main class="doc" id="main" tabindex="-1">
     <h1>Group habit challenges with friends</h1>
-    <p class="about-lead">Pick a goal, invite the people you want, and check in each day. A live leaderboard shows who turned up.</p>
+    <p class="about-lead">Tadapop is a habit app for iPhone, iPad and Android where friends do a habit challenge together with a leaderboard. One person creates a private challenge in the Check-in Club and invites friends with a link or code. Everyone checks in once a day, and a live leaderboard counts how many days each person hit the target.</p>
     <p><strong>Tadapop’s Check-in Club is private and invite-only. There are no strangers, nothing is staked, and losing a challenge costs nothing.</strong></p>
 
     <section class="about-part" aria-labelledby="gc-who">
@@ -265,6 +317,35 @@
       <p>A Pro player has no advantage over a free player in the same challenge. No rank, badge or Club Score can be bought. <a href="/#pricing">Free &amp; Pro →</a></p>
     </section>
 
+    <section class="about-part" aria-labelledby="gc-board">
+      <p class="tag">04 · THE LEADERBOARD</p>
+      <h2 id="gc-board">How does the leaderboard work?</h2>
+      <ul>
+        <li>Your place is the number of days you hit the daily target. Each day counts once.</li>
+        <li>Going over the target banks nothing, so a big day cannot make up for a missed one.</li>
+        <li>On a challenge that asks for a few days a week, only that weekly quota counts. Planned rest days are not misses.</li>
+        <li>The host picks what the board’s number column shows: days missed, in red, or check-ins done, in green. It can be switched at any time, even mid-challenge.</li>
+        <li>With proof turned on, each check-in carries a photo or a video, seen by all players or only the host.</li>
+        <li>Every challenge has its own chat next to the board, and you can message one player privately.</li>
+        <li>When it ends, the app names the winner, or every winner if there is a tie. A rematch invites the same players to the next round.</li>
+      </ul>
+      <p><a href="/rules">How Club Score is paid →</a></p>
+    </section>
+
+    <section class="about-part" aria-labelledby="gc-compare">
+      <p class="tag">05 · OTHER APPS</p>
+      <h2 id="gc-compare">How does Tadapop compare with other habit apps for friends?</h2>
+      <p>Several apps let friends build habits together. They differ in how the group is ranked and how much is shared. The notes below come from each app’s own site or store listing in December 2026, so check them before you choose.</p>
+      <ul>
+        <li><strong>Daily Pact</strong>: you make a pact with a friend, check in every day and nudge each other. Its leaderboard ranks pact members by longest streak.</li>
+        <li><strong>Streako</strong>: a habit tracker with friends and an activity feed. Its challenges have a live leaderboard, joined by invite code or QR code.</li>
+        <li><strong>HabitShare</strong>: a free habit tracker where you choose which habits each friend can see. It is about sharing progress more than competing.</li>
+        <li><strong>Habitica</strong>: turns habits and to-dos into a role-playing game, with parties for playing alongside friends.</li>
+        <li><strong>Tadapop</strong>: private, invite-only challenges ranked by days on target, with optional photo or video proof and a chat per challenge. No money is involved. Hosting one challenge at a time and joining any number are free.</li>
+      </ul>
+      <p>If you want to rank by streak, Daily Pact does that. If you want a game world, look at Habitica. If you only want to see each other’s progress, HabitShare is simpler. Tadapop fits a group that wants one shared goal, a set length and a board that counts days. <a href="/habit-tracker-with-friends">The full comparison →</a></p>
+    </section>
+
     <section class="about-faq" aria-labelledby="gc-faq">
       <h2 id="gc-faq">What do people ask about group challenges?</h2>
       <h3>What app lets friends do a habit challenge together with a leaderboard?</h3>
@@ -279,6 +360,10 @@
       <p>No. Only people with your invite link or code can join, and the host can choose to approve each person first. There is no public discovery and no matchmaking.</p>
       <h3>Do my friends have to pay to join?</h3>
       <p>No. Joining someone’s challenge is never limited, on any plan. Each person does need an account.</p>
+      <h3>Can the host choose what the leaderboard shows?</h3>
+      <p>Yes. The host picks whether the number column shows days missed or check-ins done, and can switch it at any time, even mid-challenge. The order is always by days on target.</p>
+      <h3>Which other apps do habit challenges with friends?</h3>
+      <p>Daily Pact, Streako, HabitShare and Habitica all have a social side. Daily Pact ranks by longest streak, Streako has challenges with a live leaderboard, HabitShare shares progress without a contest, and Habitica turns it into a role-playing game. Tadapop ranks a private group by how many days each person hit the target.</p>
     </section>
     <p class="about-lead"><strong>Pick one goal and invite a friend.</strong></p>
 

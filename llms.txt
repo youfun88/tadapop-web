@@ -276,6 +276,10 @@ English:
   how Tadapop differs from a chore chart app (runs on the child's own tablet with no account,
   the child ticks missions off, no remote parent view, no money) and when a chore chart app
   is the better fit, with a FAQ.
+- [Habit apps to use with friends, compared](https://www.tadapop.app/habit-tracker-with-friends):
+  how friends check in together in Tadapop, and a factual comparison with Habitica,
+  HabitShare, Forest, Daily Pact and Streako (from each app's own site or store
+  listing, December 2026), with a FAQ.
 - [What you earn](https://www.tadapop.app/rewards): the full progression system — ranks,
   badges, cosmetics, and the day each one arrives.
 - [Club Rules](https://www.tadapop.app/rules): the complete competition rulebook,
@@ -301,6 +305,7 @@ Traditional Chinese (Taiwan) — the same pages, fully translated:
 - [跟朋友一起健康飲食打卡](https://www.tadapop.app/zh/healthy-eating-challenge)
 - [孩子自己打勾的每日任務清單](https://www.tadapop.app/zh/kids-routine-checklist)
 - [家事表 App，還是孩子自己打勾的每日任務清單？](https://www.tadapop.app/zh/chore-chart-app-or-routine-checklist)
+- [跟朋友一起打卡、養成習慣的 App 怎麼選？](https://www.tadapop.app/zh/habit-tracker-with-friends)
 - [你會得到什麼](https://www.tadapop.app/zh/rewards)
 - [俱樂部規則](https://www.tadapop.app/zh/rules)
 - [支援與常見問題](https://www.tadapop.app/zh/support)
