@@ -1143,7 +1143,7 @@ section[id] { scroll-margin-top: calc(var(--bar) + 12px); }
   font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--dim);
   transition: color .2s, background .2s;
 }
-.nav-menu a:hover { color: var(--ink); background: rgba(38, 48, 74, .5); }
+.nav-menu a:hover { color: var(--ink); background: rgba(232, 134, 26, .1); }
 .nav-tail { display: flex; align-items: center; gap: 12px; }
 /* .lang-switch is untouched above — its 36px height is load-bearing on the
    doc pages, where it sits in .doc-top. The nav's copy gets its 44px target
@@ -1651,26 +1651,32 @@ a.store-badge:hover { border-color: var(--amber); }
 @media (max-width: 1080px) {
   .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1179px) {
+@media (max-width: 979px) {
   /* The nav collapses here, not at a phone width. Labels never wrap
      (white-space: nowrap above) — a two-line "What you / earn" read as
      broken — so the full row shows only where it fits on one line. With
-     eight links ("About" made it eight, 2026-10-13) the English row needs
-     ~1166px of window, measured; Chinese ~1020px. Add a link and re-measure:
+     six links (cut from eight, 2026-12-08) the English row needs ~925px of
+     window, measured; Chinese less. Add a link and re-measure:
      sum the visible .site-nav-in children + gaps + 40px padding. */
-  .nav-menu, .nav-tail { display: none; }
-  .nav-toggle { display: flex; }
-  .site-nav.open .nav-menu,
-  .site-nav.open .nav-tail { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin: 0; gap: 2px; }
+  /* Collapsed, the bar still carries the one action that matters: "Get the
+     app" stays visible beside the menu button instead of hiding behind it.
+     .nav-tail dissolves (display: contents) so its two children can be
+     placed one by one: the CTA in the bar, the language link in the panel
+     (or in the bar too, from 480px, where there is room for it). */
+  .nav-menu { display: none; }
+  .nav-tail { display: contents; }
+  .nav-tail > [data-lang-switch] { display: none; order: 4; }
+  .site-cta { order: 1; margin-left: auto; }
+  .nav-toggle { display: flex; order: 2; margin-left: 0; }
+  .site-nav.open .nav-menu { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin: 0; gap: 2px; }
+  .site-nav.open .nav-tail > [data-lang-switch] { display: flex; flex-direction: column; width: 100%; }
   /* Open, the menu is a panel to read, not a bar to see through: on the
      light page the dark phone frames behind it ghosted through the blur. */
   .site-nav.open { background: var(--void); box-shadow: 0 12px 24px -16px rgba(60, 40, 10, .25); }
   .site-nav.open .site-nav-in { flex-wrap: wrap; row-gap: 6px; padding-bottom: 14px; }
   .site-nav.open .nav-menu { order: 3; border-top: 1px solid var(--line); padding-top: 8px; max-height: 60dvh; overflow-y: auto; }
   .site-nav.open .nav-menu a { min-height: 48px; padding: 0 8px; font-size: 14px; }
-  .site-nav.open .nav-tail { order: 4; gap: 8px; }
-  .site-nav.open .nav-tail .lang-switch,
-  .site-nav.open .nav-tail .site-cta { min-height: 48px; justify-content: center; }
+  .site-nav.open .nav-tail .lang-switch { min-height: 48px; justify-content: flex-start; padding-inline: 8px; margin-inline: 0; font-size: 14px; }
 }
 @media (max-width: 900px) {
   /* 16:10 buys back the height the wordmark and caption need under ~800px. */
@@ -1849,3 +1855,93 @@ a.store-badge:hover { border-color: var(--amber); }
 }
 @media (min-width: 1081px) { .rules-grid > :last-child:nth-child(3n+1) { grid-column: 2; } }
 @media (min-width: 561px) and (max-width: 1080px) { .rules-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); } }
+
+/* =====================================================================
+   UI refresh, 2026-12-08
+   One job per change: the install action sits in the first screen, the
+   header CTA never hides, the nav and footer are the same on every page.
+   ===================================================================== */
+
+/* ── header ─────────────────────────────────────────────────────────── */
+/* The CTA is the primary action on every page, so it is filled, not outlined.
+   #1a1205 on --amber is ~7:1. */
+.site-cta {
+  background: var(--amber); border-color: var(--amber); color: #1a1205;
+  font-weight: 700; white-space: nowrap;
+}
+.site-cta:hover { background: var(--amber-deep); border-color: var(--amber-deep); color: #fff; }
+/* Where you are, said in the nav itself. */
+.nav-menu a[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--amber); border-radius: 0; }
+@media (max-width: 979px) {
+  .site-nav.open .nav-menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--amber); padding-left: 12px; }
+  .site-cta { min-height: 40px; padding: 0 13px; }
+}
+@media (min-width: 480px) and (max-width: 979px) {
+  .nav-tail > [data-lang-switch] { display: flex; order: 1; margin-left: auto; }
+  .nav-tail > [data-lang-switch] ~ .site-cta { margin-left: 0; }
+  .site-nav.open .nav-tail > [data-lang-switch] { order: 1; width: auto; }
+}
+@media (max-width: 400px) {
+  .site-nav-in { gap: 10px; }
+  .site-cta { padding: 0 11px; font-size: 12.5px; }
+}
+
+/* ── hero install row ──────────────────────────────────────────────── */
+/* Moved from under the film to straight under the one-line "what it is",
+   so a visitor sees what, for whom and where to get it before anything
+   plays. Solid ink cards read as the page's primary action; they are our
+   own buttons, not imitations of Apple's or Google's badges (those official
+   badges stay in #get, unmodified). */
+.home-hero .store-row { margin-top: 4px; }
+.store-badge, a.store-badge { border-color: var(--ink); background: var(--ink); color: #fff; min-height: 58px; }
+a.store-badge:hover { border-color: var(--amber); background: #2A3042; }
+a.store-badge:focus-visible { outline-offset: 3px; }
+.store-badge .sb-glyph { color: #fff; width: 22px; flex: 0 0 22px; display: flex; align-items: center; justify-content: center; }
+.store-badge .sb-glyph svg { display: block; }
+.store-badge .sb-kicker.is-live { color: #FFC37A; font-weight: 600; }
+.store-badge .sb-state.is-live { color: #C9CEDA; }
+.home-hero .store-aside { margin-top: 10px; }
+/* The player's sizing is deliberately NOT changed for the row above it: the
+   poster's type is set in vw, so a player shrunk against the viewport
+   overlaps its own caption and play buttons. The film now starts ~90px
+   lower; the install row is what has to be in the first screen. */
+/* Phones: the two stores side by side, one 56px row under the headline
+   instead of two full-width rows. */
+@media (max-width: 560px) {
+  .home-hero .store-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .home-hero .store-badge { padding: 9px 10px; gap: 8px; min-height: 56px; }
+  .home-hero .sb-glyph { display: none; }
+  .home-hero .sb-name { font-size: 16px; }
+}
+
+/* ── facts strip ───────────────────────────────────────────────────── */
+/* One column at phone width made four short facts a 330px wall. */
+@media (max-width: 400px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+
+/* ── content pages: the closing install links ──────────────────────── */
+/* The last thing on every use-case page is where to get the app. The first
+   link is filled so it reads as the action, not as two tags. Scoped under
+   .doc so it outranks each page's inline <style>. */
+.doc .about-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.doc .about-cta a:first-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+.doc .about-cta a:first-child:hover { background: #2A3042; color: #fff; }
+
+/* ── footer: three labelled groups ─────────────────────────────────── */
+.footer-links {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 28px; align-items: start; width: 100%;
+}
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-h {
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--amber-ink); margin: 0 0 4px;
+}
+.footer-links a { min-height: 36px; }
+.footer-links a[aria-current="page"] { color: var(--ink); }
+.footer-col .lang-switch { margin-inline: 0; padding-inline: 0; min-height: 36px; }
+@media (max-width: 700px) {
+  .footer-links { grid-template-columns: 1fr 1fr; }
+  .footer-col:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .footer-col:first-child .footer-h { grid-column: 1 / -1; }
+  .footer-links a { min-height: 44px; }
+}
