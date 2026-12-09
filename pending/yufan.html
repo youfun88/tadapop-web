@@ -99,7 +99,7 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </script>
 <h1>Developer review · SEO / AEO / GEO</h1>
 <p>Search and AI-visibility changes for Yufan to approve: titles, descriptions, schema, internal links, llms.txt, sitemap, keywords. Content changes go to the owner at <a href="/pending/">/pending</a>. Not linked from the site and not indexed. The GX10 job applies approved changes at its next run (every 8 hours).</p>
-<p class="updated">Updated 2026-12-09.</p>
+<p class="updated">Updated 2026-12-10.</p>
 
 <!-- review-ui (/pending/review-ui.js + .css, shared by /pending and /pending/yufan):
   - Language: an EN / 中文 switch shows one language. Write every explanation, note, label and question twice, each in
@@ -130,7 +130,17 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </div>
 -->
 <h2>Waiting for approval</h2>
-<p>Nothing yet.</p>
+<div class="item" data-item="[Yufan] Homepage schema: Organization brand is Tadapop" data-type="setting" data-status="approved" data-approved="2026-12-10">
+<h3>[Yufan] Homepage schema: Organization brand is Tadapop</h3>
+<p lang="zh-Hant">來自 12-09 的定位檢查（positioningCheck，2026-12-09 11:27 UTC）：3 個來源中 2 個描述一致；首頁的結構化資料把這家公司叫做「QY LLC」，首頁和關於頁寫的是「Tadapop」，而且「QY LLC」不在追蹤的名稱裡。QY LLC 確實是發行公司，所以名稱不改，只把關係寫清楚：Organization 加上 legalName「QY LLC」和 brand「Tadapop」，讓 AI 和 Google 知道 QY LLC 就是 Tadapop 的發行者。只改首頁（/zh 指向同一個 #organization 節點），畫面不變。</p>
+<p lang="en">From the 12-09 positioning check (2026-12-09 11:27 UTC): 2 of 3 sources agree; the homepage schema calls the business "QY LLC" while the homepage and About page say "Tadapop", and "QY LLC" is not one of the tracked names. QY LLC really is the publisher, so the name stays; this makes the link explicit: the Organization gets legalName "QY LLC" and brand "Tadapop", so AI engines and Google can tie QY LLC to Tadapop. Homepage only (/zh points at the same #organization node). Nothing visible changes.</p>
+<ul>
+<li><strong lang="zh-Hant">首頁 JSON-LD（Organization）：</strong><strong lang="en">Homepage JSON-LD (Organization):</strong><span class="ba was"><b>Before</b>"name": "QY LLC", "url": "https://www.tadapop.app/"</span><span class="ba now"><b>After</b>"name": "QY LLC", "legalName": "QY LLC", "brand": {"@type": "Brand", "name": "Tadapop", "url": "https://www.tadapop.app/", "logo": "https://www.tadapop.app/assets/logo.png"}, "url": "https://www.tadapop.app/"</span></li>
+</ul>
+<p lang="zh-Hant">分支：seo/home-organization-brand-tadapop。另外建議在後台把「QY LLC」加進 Tadapop 的別名（列在狀態檔 Needs Yufan）。</p>
+<p lang="en">Branch: seo/home-organization-brand-tadapop. Also suggested: add "QY LLC" to Tadapop's tracked names in the admin (listed under Needs Yufan in the status file).</p>
+<div class="links"><a href="/" target="_blank" rel="noopener">Homepage</a></div>
+</div>
 <script>
 (function(){
   var API='https://admin.shiptolive.com/api/contact';
