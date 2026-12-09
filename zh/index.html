@@ -84,7 +84,7 @@
       "name": "Tadapop — 每日習慣清單 · 任務控制中心風格的習慣追蹤 App",
       "description": "iOS 與 Android 上的免費習慣追蹤 App：用打勾、計次或計時記錄任務，每有一天把任務全部做完就得 1 T點數，還能在私人邀請制的俱樂部和朋友較勁。",
       "inLanguage": "zh-Hant-TW",
-      "dateModified": "2026-08-31",
+      "dateModified": "2026-12-09",
       "isPartOf": {
         "@id": "https://www.tadapop.app/zh#website"
       },
@@ -102,7 +102,11 @@
       "name": "Tadapop",
       "url": "https://www.tadapop.app/zh",
       "inLanguage": "zh-Hant-TW",
-      "sameAs": "https://www.tadapop.app/",
+      "sameAs": [
+        "https://www.tadapop.app/",
+        "https://apps.apple.com/app/id6782101150",
+        "https://play.google.com/store/apps/details?id=com.qyllc.tadapop"
+      ],
       "description": "Tadapop 是一款遊戲化的每日習慣追蹤 App，骨子裡是一座任務控制中心。任務可以用打勾、計次或倒數計時記錄，完全離線也能運作，個人使用不需要帳號。一天之內把當天所有任務都做完，就得到 1 T點數；T點數決定你的等級和可解鎖的外觀。俱樂部則是私人、邀請制的競賽功能，沒有公開排行榜，也不涉及真實金錢。",
       "applicationCategory": "LifestyleApplication",
       "applicationSubCategory": "Habit Tracker",
@@ -149,8 +153,14 @@
         "連續紀錄，並可自訂一天從幾點開始，熬夜完成仍算前一天",
         "一整年的方格活動紀錄，以及每一項任務的完成率",
         "等級、徽章和外觀全都靠累積達成，無法購買",
-        "俱樂部：和朋友之間私人、邀請制的挑戰，附即時排行榜"
+        "俱樂部：和朋友之間私人、邀請制的挑戰，附即時排行榜",
+        "主辦人可以要求每次打卡附上照片或影片作為證明",
+        "習慣養成計畫：為一個新習慣排好 4 週的引導計畫",
+        "孩子在自己的裝置上自己打勾的每日任務清單，不需要帳號",
+        "沒有廣告，App 裡也沒有第三方廣告或分析追蹤器",
+        "支援英文和繁體中文（台灣）"
       ],
+      "downloadUrl": "https://www.tadapop.app/zh#get",
       "softwareHelp": {
         "@type": "CreativeWork",
         "url": "https://www.tadapop.app/zh/support"
@@ -227,7 +237,7 @@
           "name": "離線能用嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "完全可以。個人的追蹤都在你的裝置上跑，不需要網路。只有想用競技場，或想在不同手機之間備份時，才需要登入。"
+            "text": "完全可以。個人的追蹤都在你的裝置上跑，不需要網路。只有想用俱樂部，或想在不同手機之間備份時，才需要登入。"
           }
         },
         {
@@ -235,7 +245,23 @@
           "name": "一定要註冊帳號嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "追蹤任何東西都不用。只有競技場需要帳號，因為私人挑戰必須知道你在別人眼中是誰。"
+            "text": "追蹤任何東西都不用。只有俱樂部需要帳號，因為私人挑戰必須知道你在別人眼中是誰。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小孩可以用 Tadapop 嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。個人追蹤不需要帳號，所以任何年紀的孩子都能在自己的平板或手機上打勾完成每天的任務，而且不會傳任何資料給我們：任務和紀錄都留在裝置上。家長在那台裝置的統計畫面就能看到今天做得怎麼樣。打卡俱樂部需要帳號，帳號限 13 歲以上使用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tadapop 有廣告嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "沒有。App 裡沒有廣告，也沒有第三方廣告或分析追蹤器。我們不會出售或出租你的個人資料。"
           }
         },
         {
@@ -496,7 +522,7 @@
     <section class="hsec news" id="new" aria-labelledby="h-new">
       <div class="hsec-head">
         <p class="hsec-k">最新功能</p>
-        <h2 id="h-new">選一個習慣，得到依照你的生活排好的 4 週計畫。</h2>
+        <h2 id="h-new">4 週的習慣養成計畫怎麼運作？</h2>
         <p class="hsec-p">習慣養成計畫是新功能，兩個商店目前的版本都已經有了，目前免費。</p>
       </div>
       <div class="appshow news-show">
@@ -615,7 +641,7 @@
     <section class="hsec" aria-labelledby="h-arena">
       <div class="hsec-head">
         <p class="hsec-k">俱樂部</p>
-        <h2 id="h-arena">揪真的會盯著你的人，一起做團體挑戰。</h2>
+        <h2 id="h-arena">可以揪朋友一起做習慣挑戰嗎？</h2>
       </div>
       <div class="arena-panel">
         <p>設定目標和天數，決定要不要附照片或影片才能打卡，再用自己的話寫下玩法 — 罰則、約定，你們談好的都算 —
@@ -631,7 +657,7 @@
     <section class="hsec" id="pricing" aria-labelledby="h-plans">
       <div class="hsec-head">
         <p class="hsec-k">免費與 Pro</p>
-        <h2 id="h-plans">Pro 解除的是上限，不是努力。</h2>
+        <h2 id="h-plans">免費能做什麼？Pro 多了什麼？</h2>
         <p class="hsec-p">免費帳號只有兩個限制，Pro 把這兩個都解除。Pro 還多了一樣整個群組共享的東西：用你看得懂的語言讀俱樂部訊息。</p>
       </div>
       <div class="plans">
@@ -726,6 +752,14 @@
         <details class="faq-item">
           <summary>一定要註冊帳號嗎？</summary>
           <p>追蹤任何東西都不用。只有俱樂部需要帳號，因為私人挑戰必須知道你在別人眼中是誰。</p>
+        </details>
+        <details class="faq-item">
+          <summary>小孩可以用 Tadapop 嗎？</summary>
+          <p>可以。個人追蹤不需要帳號，所以任何年紀的孩子都能在自己的平板或手機上打勾完成每天的任務，而且不會傳任何資料給我們：任務和紀錄都留在裝置上。家長在那台裝置的統計畫面就能看到今天做得怎麼樣。打卡俱樂部需要帳號，帳號限 13 歲以上使用。 <a href="/zh/kids-routine-checklist">設定孩子的每日任務清單 →</a></p>
+        </details>
+        <details class="faq-item">
+          <summary>Tadapop 有廣告嗎？</summary>
+          <p>沒有。App 裡沒有廣告，也沒有第三方廣告或分析追蹤器。我們不會出售或出租你的個人資料。 <a href="/zh/privacy">隱私權政策 →</a></p>
         </details>
         <details class="faq-item">
           <summary>Android 現在還是免費的嗎？</summary>
