@@ -1945,3 +1945,204 @@ a.store-badge:focus-visible { outline-offset: 3px; }
   .footer-col:first-child .footer-h { grid-column: 1 / -1; }
   .footer-links a { min-height: 44px; }
 }
+
+/* =====================================================================
+   Polish + motion, 2026-12-09
+   Motion feel borrowed from shiptolive.com (soft rise-in, staggered
+   reveals, small hover nudges), tuned playful for Tadapop: the plan
+   checkboxes tick, the rule icons pop, install buttons throw a little
+   confetti. motion.js (loaded by nav.js) does the marking; with JS off or
+   reduced motion every block is simply visible and every box ticked.
+   ===================================================================== */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-pop: cubic-bezier(.3, 1.5, .5, 1); }
+
+/* ── focus ring: 3px --amber-deep (3.6:1 on --void) replaces 2px --amber
+   (2.5:1), which fell under the 3:1 non-text contrast floor. ─────────── */
+:focus-visible,
+.waitlist input:focus-visible,
+.support-form input:focus-visible,
+.support-form textarea:focus-visible { outline: 3px solid var(--amber-deep); outline-offset: 3px; }
+.site-cta:focus-visible, .store-badge:focus-visible, .about-cta a:focus-visible { border-radius: 10px; }
+.faq-item summary:focus-visible { outline-offset: 0; border-radius: 6px; }
+
+/* ── header ─────────────────────────────────────────────────────────── */
+.site-nav { transition: box-shadow .25s ease, background-color .25s ease; }
+.site-nav.is-scrolled { box-shadow: 0 10px 28px -18px rgba(60, 40, 10, .35); background: rgba(250, 247, 242, .94); }
+/* White on --amber-deep is 3.86:1, under 4.5 for 13px text. Dark ink on
+   --amber-deep is 4.8:1, so the hover keeps the dark label. */
+.site-cta { transition: background-color .2s ease, border-color .2s ease, transform .18s var(--ease-out), box-shadow .2s ease; }
+.site-cta:hover { color: #1a1205; transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(197, 106, 12, .6); }
+.site-cta:active { transform: translateY(0) scale(.98); }
+@media (max-width: 979px) { .site-cta { min-height: 44px; } }
+.readbar {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--amber-deep), var(--amber));
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+
+/* Menu button: three bars that fold into an X when the panel is open. */
+.nav-toggle span { position: relative; box-shadow: none; transition: background-color .2s ease; }
+.nav-toggle span::before, .nav-toggle span::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px;
+  background: currentColor; transition: transform .25s var(--ease-out);
+}
+.nav-toggle span::before { transform: translateY(-6px); }
+.nav-toggle span::after { transform: translateY(6px); }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); background: var(--amber-deep); }
+.nav-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); background: var(--amber-deep); }
+.nav-toggle:hover { border-color: var(--line-lit); }
+
+/* ── content pages (use-case guides) ───────────────────────────────── */
+/* The lead paragraphs sat 12px from the first card; give the cards room. */
+.doc > p + .about-part { margin-top: 30px; }
+.doc .about-part { transition: border-color .2s ease, box-shadow .25s ease; }
+.doc .about-part:hover { border-color: var(--line-lit); box-shadow: 0 18px 40px -30px rgba(80, 55, 20, .35); }
+/* Numbered steps: the browser's outside markers hung on the card's left
+   border. Counter badges sit inside the padding instead. */
+.doc .about-part ol { list-style: none; counter-reset: step; padding-left: 0; margin: .6rem 0 1rem; }
+.doc .about-part ol > li { position: relative; counter-increment: step; padding-left: 40px; margin: 0 0 .7rem; max-width: none; }
+.doc .about-part ol > li::before {
+  content: counter(step); position: absolute; left: 0; top: .05em;
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 13px; line-height: 1;
+  color: var(--amber-ink); background: rgba(232, 134, 26, .12); border: 1px solid rgba(232, 134, 26, .35);
+}
+.doc .about-part ul > li::marker { color: var(--amber-deep); }
+/* The FAQ was a run of bold lines; a hairline gives each question a start. */
+.doc .about-faq h3 { padding-top: 20px; border-top: 1px solid var(--line); }
+.doc .about-faq h2 + h3 { border-top: 0; padding-top: 4px; }
+/* Closing install links: bigger, no link underline (the .doc link rule put
+   one on both), and the second one reads as a button too. */
+.doc .about-cta > a[href] {
+  min-height: 48px; padding: 0 22px; text-decoration: none; font-size: 15px;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .18s var(--ease-out), box-shadow .2s ease;
+}
+.doc .about-cta > a[href]:not(:first-child) { color: var(--ink); border-color: var(--ink); background: var(--panel); }
+.doc .about-cta > a[href]:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(31, 35, 48, .55); }
+.doc .about-cta > a[href]:not(:first-child):hover { border-color: var(--amber-deep); color: var(--amber-ink); }
+.doc .about-cta > a[href]:active { transform: translateY(0) scale(.98); }
+
+/* ── home: cards, buttons, panels ──────────────────────────────────── */
+/* The rule glyphs floated alone above each title; a tinted tile anchors them. */
+.home-card { transition: border-color .2s ease, transform .25s var(--ease-out), box-shadow .25s ease; }
+.home-card:hover { border-color: rgba(232, 134, 26, .45); box-shadow: 0 18px 36px -26px rgba(80, 55, 20, .4); transform: translateY(-3px); }
+.home-card-ico {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: rgba(232, 134, 26, .12); font-size: 19px; line-height: 1; margin-bottom: 16px;
+  transition: transform .3s var(--ease-pop);
+}
+.home-card:hover .home-card-ico { transform: rotate(-8deg) scale(1.08); }
+
+.store-badge, a.store-badge { transition: background-color .2s ease, border-color .2s ease, transform .18s var(--ease-out), box-shadow .2s ease; }
+a.store-badge:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -16px rgba(31, 35, 48, .7); }
+a.store-badge:active { transform: translateY(0) scale(.98); }
+
+/* The Club panel used ~60% of its width on a desktop, leaving a blank
+   right third. Two columns: the description, then the money line + link. */
+@media (min-width: 901px) {
+  .arena-panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 52px); align-items: start; }
+  .arena-panel > p:first-child { grid-row: 1 / span 3; max-width: none; }
+  .arena-panel > p + p { margin-top: 0; padding-left: clamp(20px, 3vw, 32px); border-left: 2px solid rgba(232, 134, 26, .35); color: var(--ink); }
+  .arena-panel > .arena-more { grid-column: 2; margin-left: clamp(20px, 3vw, 32px); justify-self: start; }
+}
+
+/* Plan lists: the ▸ bullets become ticked mission boxes. */
+.plan li { padding-left: 28px; }
+.plan li::before {
+  content: ""; left: 0; top: .2em; width: 16px; height: 16px; border-radius: 5px; box-sizing: border-box;
+  background: var(--amber) no-repeat center / 11px 11px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3l2.4 2.4 5.2-5.4' fill='none' stroke='%231a1205' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border: 1.5px solid var(--amber-deep);
+  transition: background-color .25s ease, background-size .35s var(--ease-pop), border-color .25s ease;
+}
+.plan li:nth-child(2)::before { transition-delay: .14s; }
+.plan li:nth-child(3)::before { transition-delay: .28s; }
+.plan li:nth-child(4)::before { transition-delay: .42s; }
+.plan li:nth-child(5)::before { transition-delay: .56s; }
+.plan.tick-wait li::before { background-color: var(--panel); background-size: 0 0; border-color: var(--line-lit); transition-delay: 0s; }
+
+/* FAQ: hover says it is pressable, the answer eases in when it opens. */
+.faq-item summary { transition: color .2s ease; }
+.faq-item summary:hover { color: var(--amber-ink); }
+.faq-item summary::after { transition: transform .25s var(--ease-out); }
+.faq-item summary:hover::after { transform: scale(1.25); }
+
+/* QR cards: equal width, and they lift like the other install buttons. */
+.beta-card { width: 260px; transition: border-color .2s ease, transform .2s var(--ease-out), box-shadow .25s ease; }
+.beta-card:hover { border-color: rgba(232, 134, 26, .5); transform: translateY(-3px); box-shadow: 0 18px 34px -24px rgba(80, 55, 20, .45); }
+.ghost { transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+.ghost:hover { background: rgba(232, 134, 26, .06); }
+
+/* Hover arrow nudge (motion.js wraps a trailing arrow in .arw). */
+.arw { display: inline-block; margin-left: .25em; transition: transform .2s var(--ease-out); }
+a:hover .arw, a:focus-visible .arw { transform: translateX(4px); }
+
+/* ── footer ─────────────────────────────────────────────────────────── */
+.footer-links a { transition: color .2s ease; }
+.footer-links a:hover { color: var(--amber-ink); }
+/* The credit link was a 15px-tall target. */
+.stl-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+.stl-credit-line { margin-top: -10px; }
+@media (max-width: 700px) {
+  /* The groups ran into each other: a heading sat 8px under the list above. */
+  .footer-links { row-gap: 22px; }
+  .footer-col .lang-switch { min-height: 44px; }
+}
+
+/* ── confetti (built by motion.js on install-button presses) ───────── */
+.confetti { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 2px; }
+
+/* ── entrances: CSS only, so they never wait for a script ──────────────
+   The headline and the film poster move but never fade, so the first
+   paint (and LCP) is not held back. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero .status-chip, .home-hero .home-what, .home-hero .store-row, .home-hero .store-aside {
+    animation: tp-rise .7s var(--ease-out) both;
+  }
+  .home-hero .status-chip { animation-delay: .02s; }
+  .home-hero h1 { animation: tp-rise-solid .8s var(--ease-out) .06s both; }
+  .home-hero .home-what { animation-delay: .16s; }
+  .home-hero .store-row { animation-delay: .26s; }
+  .home-hero .store-aside { animation-delay: .34s; }
+  /* backwards, not both: a transform left in effect would trap the phone film overlay (position: fixed). */
+  .home-hero .player { animation: tp-rise-solid 1s var(--ease-out) .12s backwards; }
+  .home-hero h1 .amber {
+    background: linear-gradient(transparent 80%, rgba(232, 134, 26, .22) 80%) no-repeat 0 0 / 0% 100%;
+    animation: tp-underline .8s var(--ease-out) .75s forwards;
+  }
+  .status-chip i { animation: tp-live 2.4s ease-out 1s infinite; }
+  .doc > h1 { animation: tp-rise-solid .7s var(--ease-out) both; }
+  .doc > .about-lead:first-of-type { animation: tp-rise .7s var(--ease-out) .1s both; }
+
+  /* Mobile menu: the panel drops in, links follow one after another. */
+  .site-nav.open .nav-menu { animation: tp-drop .22s var(--ease-out) both; }
+  .site-nav.open .nav-menu a { animation: tp-rise .32s var(--ease-out) both; }
+  .site-nav.open .nav-menu a:nth-child(2) { animation-delay: .03s; }
+  .site-nav.open .nav-menu a:nth-child(3) { animation-delay: .06s; }
+  .site-nav.open .nav-menu a:nth-child(4) { animation-delay: .09s; }
+  .site-nav.open .nav-menu a:nth-child(5) { animation-delay: .12s; }
+  .site-nav.open .nav-menu a:nth-child(n+6) { animation-delay: .15s; }
+
+  .faq-item[open] > :not(summary) { animation: tp-rise .35s var(--ease-out) both; }
+  .js-rv .home-card.rv.in .home-card-ico { animation: tp-pop .55s var(--ease-pop) .15s both; }
+}
+@keyframes tp-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes tp-rise-solid { from { transform: translateY(14px); } }
+@keyframes tp-drop { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes tp-pop { from { transform: scale(.4) rotate(-20deg); } 60% { transform: scale(1.15) rotate(6deg); } }
+@keyframes tp-underline { to { background-size: 100% 100%; } }
+@keyframes tp-live { 0% { box-shadow: 0 0 0 0 rgba(31, 154, 88, .45); } 70%, 100% { box-shadow: 0 0 0 7px rgba(31, 154, 88, 0); } }
+
+/* Scroll reveal: motion.js adds .js-rv to <html> and .rv to below-the-fold
+   blocks only, then strips both once the block has landed. */
+.js-rv .rv { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.js-rv .rv.in { opacity: 1; transform: none; }
+@media print { .js-rv .rv { opacity: 1; transform: none; } .plan.tick-wait li::before { background-color: var(--amber); background-size: 11px 11px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cta:hover, a.store-badge:hover, .beta-card:hover, .home-card:hover, .doc .about-cta > a[href]:hover { transform: none; }
+  .home-card:hover .home-card-ico, a:hover .arw, a:focus-visible .arw, .faq-item summary:hover::after { transform: none; }
+  .nav-toggle span::before, .nav-toggle span::after { transition: none; }
+}

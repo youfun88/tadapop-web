@@ -17,6 +17,17 @@
  *
  * Safe to load on a page with no header — it returns immediately.
  */
+/* Scroll reveals, header shadow, reading bar and the install-button confetti
+   live in motion.js. It is loaded from here so every page with the header
+   gets it with no extra tag to keep in sync; the pages read the same without it. */
+(function () {
+  if (document.querySelector('script[src="/motion.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/motion.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+
 (function () {
   var nav = document.getElementById('siteNav');
   var btn = document.getElementById('navToggle');
