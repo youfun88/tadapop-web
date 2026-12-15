@@ -99,7 +99,7 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </script>
 <h1>Developer review · SEO / AEO / GEO</h1>
 <p>Search and AI-visibility changes for Yufan to approve: titles, descriptions, schema, internal links, llms.txt, sitemap, keywords. Content changes go to the owner at <a href="/pending/">/pending</a>. Not linked from the site and not indexed. The GX10 job applies approved changes at its next run (every 8 hours).</p>
-<p class="updated">Updated 2026-12-10.</p>
+<p class="updated">Updated 2026-12-15.</p>
 
 <!-- review-ui (/pending/review-ui.js + .css, shared by /pending and /pending/yufan):
   - Language: an EN / 中文 switch shows one language. Write every explanation, note, label and question twice, each in
@@ -130,7 +130,18 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </div>
 -->
 <h2>Waiting for approval</h2>
-<p>Nothing yet.</p>
+<div class="item" data-item="[Yufan] Tadapop 首頁 schema：App Store 新名稱" data-type="setting" data-status="approved" data-approved="2026-12-15">
+<h3>[Yufan] Tadapop 首頁 schema：App Store 新名稱</h3>
+<p lang="zh-Hant">Yufan 12-15 的要求。Apple 已核准新版本，App Store 美國區現在顯示的名稱是「Tadapop: Group Habit Challenge」（1.4.15，2026-12-14 上架；今天用 iTunes lookup 和 apps.apple.com 頁面確認過）。首頁的結構化資料還寫著舊的商店名稱「Tadapop: Daily Habit Checklist」。這次只把 schema 裡的名稱改成跟商店一致，畫面上的文案和定位都不動（12-14 決定「網站不變」）。</p>
+<p lang="en">Yufan's 12-15 request. Apple approved the new build; the US App Store now shows "Tadapop: Group Habit Challenge" (1.4.15, released 2026-12-14; checked today via the iTunes lookup and the apps.apple.com page). The homepage structured data still carried the old store name "Tadapop: Daily Habit Checklist". This changes only the names in the schema to match the store; visible copy and positioning stay as they are (12-14 decision: site unchanged).</p>
+<ul>
+<li data-pair="1"><strong lang="zh-Hant">首頁 JSON-LD（SoftwareApplication #app）alternateName：</strong><strong lang="en">Homepage JSON-LD (SoftwareApplication #app) alternateName:</strong><span class="ba was"><b>Before</b>"alternateName": "Tadapop: Daily Habit Checklist"</span><span class="ba now"><b>After</b>"alternateName": "Tadapop: Group Habit Challenge"</span></li>
+<li data-pair="2"><strong lang="zh-Hant">首頁 JSON-LD（WebPage #webpage）name：</strong><strong lang="en">Homepage JSON-LD (WebPage #webpage) name:</strong><span class="ba was"><b>Before</b>"name": "Tadapop — Daily Habit Checklist with a mission-control soul"</span><span class="ba now"><b>After</b>"name": "Tadapop: Group Habit Challenge"</span></li>
+</ul>
+<p lang="zh-Hant">已檢查但沒改：/zh 首頁的 schema 沒有用舊的英文商店名稱（台灣區商店名稱仍是「Tadapop 打卡習慣清單」）；llms.txt 和其他頁面也沒有舊名稱。JSON-LD 解析正常。分支：seo/home-schema-app-store-name。另外：10 個頁面的 schema 版本號還是 1.4.14（商店是 1.4.15），不在這一項裡，列在狀態檔。</p>
+<p lang="en">Checked, no change needed: the /zh homepage schema never used the old English store name (the Taiwan store name is still "Tadapop 打卡習慣清單"); llms.txt and other pages don't carry it either. JSON-LD parses. Branch: seo/home-schema-app-store-name. Separately: softwareVersion is 1.4.14 in the schema of 10 pages (store: 1.4.15); not part of this item, noted in the status file.</p>
+<div class="links"><a href="/" target="_blank" rel="noopener">Homepage</a> <a href="https://apps.apple.com/app/id6782101150" target="_blank" rel="noopener">App Store</a></div>
+</div>
 <script>
 (function(){
   var API='https://admin.shiptolive.com/api/contact';
