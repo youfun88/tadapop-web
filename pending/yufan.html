@@ -99,7 +99,7 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </script>
 <h1>Developer review · SEO / AEO / GEO</h1>
 <p>Search and AI-visibility changes for Yufan to approve: titles, descriptions, schema, internal links, llms.txt, sitemap, keywords. Content changes go to the owner at <a href="/pending/">/pending</a>. Not linked from the site and not indexed. The GX10 job applies approved changes at its next run (every 8 hours).</p>
-<p class="updated">Updated 2026-12-15.</p>
+<p class="updated">Updated 2026-12-21.</p>
 
 <!-- review-ui (/pending/review-ui.js + .css, shared by /pending and /pending/yufan):
   - Language: an EN / 中文 switch shows one language. Write every explanation, note, label and question twice, each in
@@ -130,7 +130,16 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 </div>
 -->
 <h2>Waiting for approval</h2>
-<p>Nothing yet.</p>
+<div class="item" data-item="[Yufan] Kids routine checklist page (EN): title and description say free daily routine app for kids" data-type="setting" data-status="approved" data-approved="2026-12-21">
+<h3>[Yufan] Kids routine checklist page (EN): title and description say free daily routine app for kids</h3>
+<p lang="zh-Hant">為什麼：Google Search Console（2026-11-21 到 12-18）裡 /kids-routine-checklist 有 61 次曝光、平均排名 8.3，只有 2 次點擊（3.3%）。帶來曝光的搜尋都是「app」的說法：free daily routine app for kids（第 9.5 名）、kids daily routine chart app（第 10 名）、routine tracker for kids（第 9 名）、kids routine app（第 26 名）。標題和描述沒有說 free，也沒有「routine app for kids」這個說法。頁面本身已寫明可以免費開始（FAQ「Is it free?」），所以只改標題和描述，不改頁面文字。同樣的文字也套用到 og / twitter 標籤和 schema。分支 seo/kids-checklist-free-routine-app。</p>
+<p lang="en">Why: Google Search Console (2026-11-21 to 12-18) shows /kids-routine-checklist at 61 impressions, average position 8.3, 2 clicks (3.3%). The searches behind them ask for an app: free daily routine app for kids (pos 9.5), kids daily routine chart app (pos 10), routine tracker for kids (pos 9), kids routine app (pos 26). The title and description never said free or "routine app for kids". The page already says it is free to start (FAQ "Is it free?"), so only the title and description change, not the page text. The same text goes into the og / twitter tags and the schema. Branch seo/kids-checklist-free-routine-app.</p>
+<ul>
+<li data-pair="1"><strong lang="zh-Hant">標題（title、og、twitter、schema name）：</strong><strong lang="en">Title (title, og, twitter, schema name):</strong><span class="ba was"><b>Before</b>Kids' daily routine checklist app they tick off — Tadapop</span><span class="ba now"><b>After</b>Free daily routine app for kids: tick-off checklist — Tadapop</span></li>
+<li data-pair="2"><strong lang="zh-Hant">描述（meta、og、twitter、schema）：</strong><strong lang="en">Description (meta, og, twitter, schema):</strong><span class="ba was"><b>Before</b>A daily routine checklist your child ticks off on their own tablet: morning, after-school and bedtime missions, no account needed, and the stats show how the week went.</span><span class="ba now"><b>After</b>A free daily routine app for kids: your child ticks off morning, after-school and bedtime missions on their own tablet, no account needed; stats show the week.</span></li>
+</ul>
+<div class="links"><a href="/kids-routine-checklist" target="_blank" rel="noopener">Live page</a></div>
+</div>
 <script>
 (function(){
   var API='https://admin.shiptolive.com/api/contact';
